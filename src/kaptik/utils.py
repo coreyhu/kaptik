@@ -2,6 +2,7 @@ import threading
 import pyarrow as pa
 import msgpack
 
+TABLE_TYPE_KEY = "__kaptik_pyarrow_table__"
 
 class SingletonMetaclass(type):
     _instances = {}
@@ -15,9 +16,6 @@ class SingletonMetaclass(type):
                     cls._instances[cls] = super(SingletonMetaclass,
                                                 cls).__call__(*args, **kwargs)
         return cls._instances[cls]
-
-
-TABLE_TYPE_KEY = "__kaptik_pyarrow_table__"
 
 
 def serialize(obj: object):
