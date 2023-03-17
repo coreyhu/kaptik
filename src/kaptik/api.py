@@ -4,18 +4,18 @@ import pyarrow as pa
 from pyarrow import flight
 from kaptik.utils import SingletonMetaclass
 from kaptik.utils import serialize, deserialize
-from kaptik import DATA_SERVER_HOST, DATA_SERVER_PORT
+from kaptik import DATA_SERVER_URL
 
 
 class DataServerClient(metaclass=SingletonMetaclass):
 
     def __init__(
-        self, host: str = None, port: int = None, certificate=None, **kwargs
+        self, url: str = None, certificate=None, **kwargs
     ):
-        host = host or DATA_SERVER_HOST
-        port = port or DATA_SERVER_PORT
-        scheme = "grpc" if certificate is None else "grpc+tls"
-        location = "{}://{}:{}".format(scheme, host, port)
+        url = DATA_SERVER_URL
+        # scheme = "https://" if certificate is None else "grpc+tls"
+        # location = "{}://{}".format(scheme, url)
+        location = url
 
         self.client = flight.FlightClient(location, **kwargs)
         self._dataset: flight.FlightInfo = None

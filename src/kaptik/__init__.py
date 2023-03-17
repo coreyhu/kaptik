@@ -6,5 +6,4 @@ load_dotenv()
 
 __version__ = importlib.metadata.version("kaptik")
 
-DATA_SERVER_HOST = os.getenv("KAPTIK_SERVER_HOST", "localhost")
-DATA_SERVER_PORT = os.getenv("KAPTIK_SERVER_PORT", 8822)
+DATA_SERVER_URL = os.getenv("MALTA_SERVER_URL", "localhost:8822")
