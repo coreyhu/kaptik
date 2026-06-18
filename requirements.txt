@@ -8,7 +8,7 @@ msgpack==1.0.5
     # via kaptik (pyproject.toml)
 numpy==1.24.2
     # via pyarrow
-pyarrow==11.0.0
+pyarrow==14.0.1
     # via kaptik (pyproject.toml)
 python-dotenv==1.0.0
     # via kaptik (pyproject.toml)
